@@ -1,0 +1,44 @@
+@host = http://localhost:3002
+@api = {{host}}/api/v1
+@orderId = 01a23726-c011-7b6a-9fce-e30ebbd64a12
+
+### Invalid order id — RFC 9457 error example
+# Breaking change: errors use application/problem+json and detail replaces message.
+# Expected: HTTP 400, Content-Type: application/problem+json
+# {
+#   "type": "about:blank",
+#   "title": "Bad Request",
+#   "status": 400,
+#   "detail": "invalid order id",
+#   "instance": "/api/v1/orders/invalid",
+#   "code": "REQUEST_INVALID"
+# }
+GET {{api}}/orders/{{orderId}}
+Accept: application/problem+json
+
+### List orders
+GET {{api}}/orders
+
+### Get order by id
+GET {{api}}/orders/{{orderId}}
+
+### Create order
+POST {{api}}/orders
+Content-Type: application/json
+
+{
+  "user_id": "00000000-0000-0000-0000-000000000001",
+  "status": "pending",
+  "customer_name": "Ana",
+  "customer_email": "ana@example.com",
+  "total_amount": 25900
+}
+
+### Update order (fields are optional)
+PUT {{api}}/orders/{{orderId}}
+Content-Type: application/json
+
+{ "status": "confirmed" }
+
+### Delete order
+DELETE {{api}}/orders/{{orderId}}
